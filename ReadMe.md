@@ -40,9 +40,9 @@ docker compose up --build
 
 | Service | URL |
 |---|---|
-| JTAMS app | http://localhost:8080 |
-| Mailpit (dev email inbox) | http://localhost:8025 |
-| phpMyAdmin | http://localhost:8081 (log in with `DB_USER` / `DB_PASS` from `.env`) |
+| JTAMS app | http://localhost:8082 |
+| Mailpit (dev email inbox) | http://localhost:8026 |
+| phpMyAdmin | http://localhost:8083 (log in with `DB_USER` / `DB_PASS` from `.env`) |
 
 On first start MySQL creates the database and loads `db/01_schema.sql` (structure) and `db/02_seed.sql` (demo data).
 To reset to a clean database: `docker compose down -v && docker compose up --build`.
@@ -79,7 +79,7 @@ All credentials live in `.env`, which is **excluded from Git** (`.gitignore`). O
 | 2 | Service request approved or rejected | The company's contact email and its company users | `RequestsController::decide()` → `app/views/emails/request_decision.php` |
 
 `app/core/Mailer.php` sends via SMTP with `SMTPAuth = true`. If sending fails (wrong credentials, server down, library missing), the error is written to the server log and the user sees a friendly warning. The action itself still succeeds, and no credentials are shown.
-**Demo:** register a company or approve a request, then open the Mailpit inbox at http://localhost:8025.
+**Demo:** register a company or approve a request, then open the Mailpit inbox at http://localhost:8026.
 
 ## 6. Selected enhancements
 

@@ -40,7 +40,7 @@ Tick each item after you have demonstrated it in the running app. Fill in the me
 ## Presentation demo script (suggested order, 3–5 min)
 
 1. **Problem and users:** dashboard as admin; point out the four roles.
-2. **Registration and welcome email:** register a new company, then show the email in Mailpit (http://localhost:8025).
+2. **Registration and welcome email:** register a new company, then show the email in Mailpit (http://localhost:8026).
 3. **Login / logout / roles:** log in as the new company. Show its limited menu. Sign out (a POST form).
 4. **CRUD and validation:** as the company, submit a request with the same pickup and destination. The specific error appears and your typed values stay in the form. Fix it, attach a PDF, and submit.
 5. **Upload validation:** try a `.exe` renamed to `.png`; it is rejected by the MIME check.
