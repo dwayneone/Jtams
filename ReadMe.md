@@ -160,10 +160,12 @@ VOCATIONAL TRAINING DEVELOPMENT INSTITUTE
 
 Applied Web Programming
 
-Group/Team Members: Group 6
+Group/Team Members: 
 Barrington Johnson: 2201013325
 Romario Mclymont: 2301010275
 Dwayne Edwards: 2101011095
+Delvian Brown: 2301011767
+Yonique Christian: 130080700
 
 Lecturer: Mr. Doron Williams
 
