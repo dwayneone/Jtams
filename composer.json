@@ -1,0 +1,16 @@
+{
+    "name": "vtdi/jtams",
+    "description": "Jamaica Trucking Administrative Management System (CS334 Applied Web Programming project)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-fileinfo": "*",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
