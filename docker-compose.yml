@@ -1,0 +1,57 @@
+# Local development environment. All credentials are read from .env (copy .env.example first).
+services:
+  web:
+    build: .
+    container_name: jtams_web
+    ports:
+      - "8080:80"
+    env_file: .env
+    volumes:
+      - ./app:/var/www/html/app
+      - ./public:/var/www/html/public
+      - uploads:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: jtams_db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Development mail sandbox: catches every email the app sends. Inbox: http://localhost:8025
+  # Accepts any SMTP username/password so authenticated SMTP can be demonstrated locally.
+  mailpit:
+    image: axllent/mailpit
+    container_name: jtams_mail
+    ports:
+      - "8025:8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: jtams_pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+  uploads:
