@@ -1,0 +1,16 @@
+# Secrets: only .env.example (placeholders) is committed
+.env
+
+# Composer dependencies (installed by `composer install` / the Docker build)
+/vendor/
+
+# Runtime data
+/storage/uploads/*/*
+!/storage/uploads/*/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+# Tests
+tests/__pycache__/
+*.db
+*.sqlite
