@@ -155,3 +155,16 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the live HTTPS setup.
 - [docs/CHECKLIST.md](docs/CHECKLIST.md): requirements / rubric checklist with evidence
 - [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md): task and contribution record
 - [docs/AI_DECLARATION.md](docs/AI_DECLARATION.md): AI-use declaration and third-party attribution
+
+VOCATIONAL TRAINING DEVELOPMENT INSTITUTE
+
+Applied Web Programming
+
+Group/Team Members: Group 6
+Barrington Johnson: 2201013325
+Romario Mclymont: 2301010275
+Dwayne Edwards: 2101011095
+
+Lecturer: Mr. Doron Williams
+
+Date of Completion: December 5, 2026
